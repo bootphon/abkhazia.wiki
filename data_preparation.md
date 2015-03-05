@@ -1,0 +1,169 @@
+# Data preparation
+
+The first step in [[performing standard ABX and kaldi experiments|home]] is to format your speech corpus in a standardized way. Note that many corpora are constituted from many homogenous subparts, when this is the case, it is recommended to treat each homogeneous subset of interest as a separate corpus for standard ABX and kaldi analyses. For example in the [CSJ](http://www.ninjal.ac.jp/english/products/csj/) corpus, spontaneous presentations from academics (files whos names starts with an 'A'), spontaneous presentations from laymen ('S' files), readings ('R' files) and dialogs ('D' files) should be considered as separate corporas.
+
+ What you need:
+  - Speech recordings as wavefiles
+  - A list of utterances with a description of their location in the wavefiles
+  - A list containing the speaker associated to each utterance
+  - A transcription of each utterance in word units  
+  - A phone inventory mapped to IPA
+  - A phonetic dictionary using that inventory and comprising all word units used in the transcription
+  - (Optional) The previous files in the list are sufficient for training ASR models with kaldi, however for ABX experiments we also need time-alignments for each phone or each word. If they are not provided directly, a surrogate will be obtained through forced-alignment using the kaldi-trained ASR models
+  - (Optional) A language model, either in OpenFST text or binary format or in ARPA-MIT N-gram format
+  - (Optional) Syllabification of each utterance
+
+For each item in the list, we detail precisely what is required below. File formats are often, but not always, identical to kaldi standard file formats (see http://kaldi.sourceforge.net/data_prep.html)
+
+## I. Speech recordings
+
+A folder called _wavs_ containing all the wavefiles of the corpus in a standard mono 16-bit PCM wav format sampled at 16KHz. The standard kaldi and ABX analyses might work with other kinds of wavefiles (in particular other sampling frequencies) but this has not been tested.
+
+## II. List of utterances
+
+A text file called _segments_ containing the list of all utterances with the name of the associated wavefiles (just the filename, not the entire path) and if there is more than one utterance per file, the start and end of the utterance in that wavefile expressed in seconds (the designated segment of the audio file can include some silence before and after the utterance). 
+
+The file should contain one entry per line in the following format:
+```
+<utterance-id> <wav-filename> <segment-begin> <segment-end>
+```
+or if there is only one utterance in a given wavefile:
+```
+<utterance-id> <wav-filename>
+```
+
+Each utterance should have its unique utterance-id. Moreover, **__all utterance-ids must begin by a unique identifier (the _speaker-id_) for the speaker of the utterance__**. In addition, **__all speaker-ids must have the same length__**.  
+
+Here is an example file with three utterances:
+```
+sp001-sentence001 sp001.wav 53.2 55.4
+sp001-sentence005 sp001.wav 65.1 66.9
+sp109-sentence003 sp109-sentence003.wav
+```
+
+
+# III. List of speakers
+
+A text file called _utt2spk_ containing the list of all utterances with a unique identifier for the associated speaker (the _speaker-id_ mentionned in the previous section). As said previously, **__all utterance-ids must be prefixed by the corresponding speaker-id__**. In addition, **__all speaker-ids must have the same length__**.  
+
+The file should contain one entry per line in the following format:
+```
+<utterance-id> <speaker-id>
+```
+
+Here is an example file with three utterances:
+```
+sp001-sentence001 sp001
+sp001-sentence005 sp001
+sp109-sentence003 sp109
+```
+# IV. Transcription
+
+A text file called _text_, containing the transcription in word units for each utterance. Word units should correspond to elements in the phonetic dictionary (having a few out-of-vocabulary words is not a problem). The file should contain one entry per line in the following format:
+```
+<utterance-id> <word1> <word2> ... <wordn>
+```
+
+Here is an example file with two utterances:
+```
+sp001-sentence001 ON THE OTHER HAND
+sp003-sentence002 YOU HAVE DIFFERENT FINGERS 
+```
+
+# V. Phone inventory
+
+An UTF-8 encoded text file called _phones.txt_ and an optional text file called _silences.txt_ also UTF-8 encoded.
+
+_phones.txt_ contains a list of each symbol used in the pronunciation dictionary (cf. next section) with the associated IPA transcription (https://en.wikipedia.org/wiki/International_Phonetic_Alphabet). The idea is to use IPA transcription as consistent as possible throughout the different corpora, speaking style, languages etc. To this effect when mapping a knew corpus to IPA you can take inspiration from previously mapped corpora. 
+
+In addition to the phonetic annotations, if noise or silence markers are used in your corpus (if your using a standard pronunciation dictionary with some read text, there won't be any silence or noise marker in the transcriptions), you must provide the list of these markers in a file called _silences.txt_. Two markers will be added automatically in all cases if they aren't already present: _SIL_ for optional short pauses inside or between words and _SPN_ for spoken noise (any out-of-vocabulary item that would be encountered during training would automatically be transcribed by kaldi to _SPN_). If your corpus already contains other markers for short pauses or for spoken noise, convert them to _SIL_ and _SPN_ and reciprocally, make sure that _SIL_ or _SPN_ aren't already used for something else your corpus.
+
+The file _phones.txt_ should contain one entry per line in the following format:
+```
+<phone-symbol> <ipa-symbol>
+```
+
+The file _silences.txt_ should contain one entry per line in the following format:
+```
+<marker-symbol>
+```
+
+Here is an example for phones.txt:
+```
+a a 
+sh ʃ
+q ʔ
+```
+
+An example for silences.txt:
+```
+SIL 
+Noise
+```
+In this example _SIL_ could have been ommited since it would have been automatically added. _SPN_ will be automatically added.
+
+# Phones with tonal, stress or other variants
+
+Having variants of a given phone such as stress or tonal variants: an additional file is needed. By default kaldi allows parameter-tying between HMM states of all the contextual variants of a given phone when training triphone models. To allow parameter-tying between HMM states of other variants of a given phone such as tonal or stress variants you need two things:
+  * First, all the variants must be listed as separate items in the _phones.txt_ file 
+  * Second, you must provide an _extra_questions.txt_ file containing one line for each group of phones with tonal or stress variants in the following format:
+```
+<phone_variant_1 phone_variant_2 ... phone_variant_n>
+```
+
+Note that you can also use the extra_questions file to allow parameter-tying between states of some or all of the HMM models for silences and noises.
+
+For example here is a _phones.txt_ containing 5 vowels, two of which have tonal variants: 
+```
+a1 a˥
+a2 a˥˩
+e ə
+i i
+o1 o˧
+o2 o˩
+o3 o˥
+u u
+```
+
+An associated _silences.txt_ defining a marker for speechless singing (SIL and SPN markers will be added automatically):
+```
+SING
+```
+
+An the _extra_questions.txt_ grouping tonal variants and also allowing parameter sharing between the models for spoken noise and speechless singing:
+```
+a1 a2
+o1 o2 o3
+SPN SING
+```
+
+
+# VI. Phonetic dictionary
+
+A text file _lexicon.txt_ containing a list of words with their phonetic transcription. The words should correspond to the words used in the utterance transcriptions of the corpus; the phones should correspond to the phones used in the original phoneset (not IPA) of the corpus (see previous sections). The dictionary can contain more words than necessary. Any word from the transcriptions that is not in the dictionary will be ignored for ABX analyses and will be mapped by kaldi to an out-of-vocabulary special item _<UNK>_ transcribed as _SPN_ (spoken noise, see previous section). If no entry _<UNK>_ is present in the dictionary it will be automatically added. 
+
+Depending on your purposes, the unit in the dictionary can be lexical words (e.g. for a corpus of read speech without detailed phonetic transcription), detailed pronunciation variants of words (e.g. for a corpus of spontaneous speech with detailed phonetic transcription), phonemes... The dictionary can also contain special entries for noise and silence if they are explicitly transcribed in the corpus, as in TIMIT for example.
+
+Each line of the file contains the entry for a particular word, in the following format:
+```
+<word> <phone_1> <phone_2> ... <phone_n>
+```
+
+
+Here is an example lexicon containing two words and using the TIMIT phoneset:
+```
+anyone eh n iy w ah n
+monitor m aa n ah t er
+```
+ 
+# VII. Time-alignments (Optional)
+
+Not yet supported.
+
+# VIII. Language model (Optional)
+
+Not yet supported.
+
+# IX. Syllabification (Optional)
+Not yet supported.
+
