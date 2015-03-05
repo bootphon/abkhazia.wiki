@@ -1,4 +1,4 @@
-Welcome to the abkhazia wiki!
+**Welcome to the abkhazia wiki!**
 
 The abkhazia library makes it easy to obtain simple baselines for supervised ASR (using [kaldi](http://kaldi.sourceforge.net/)) and ABX tasks (using [ABXpy](https://github.com/bootphon/ABXpy)) on the large corpora of speech recordings typically used in speech engineering, linguistics or cognitive science research.
 
