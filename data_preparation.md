@@ -1,6 +1,6 @@
 # Data preparation
 
-The first step in [[performing standard ABX and kaldi experiments|home]] is to format your speech corpus in a standardized way. Note that many corpora are constituted from many homogenous subparts, when this is the case, it is recommended to treat each homogeneous subset of interest as a separate corpus for standard ABX and kaldi analyses. For example in the [CSJ](http://www.ninjal.ac.jp/english/products/csj/) corpus, spontaneous presentations from academics (files whos names starts with an 'A'), spontaneous presentations from laymen ('S' files), readings ('R' files) and dialogs ('D' files) should be considered as separate corporas.
+The first step in [[performing standard ABX and kaldi experiments|home]] is to format your speech corpus in a standardized way. Note that many corpora do not form a homogeneous whole, but are constituted from several homogenous subparts. For example in the [CSJ](http://www.ninjal.ac.jp/english/products/csj/) corpus core subset, spontaneous presentations from academics (files whos names starts with an 'A'), spontaneous presentations from laymen ('S' files), readings ('R' files) and dialogs ('D' files) form homogeneous sub-corporas. In the case when the differences between the different parts could have an impact on the results of standard ABX and kaldi analyses, you should just generate a separate standardized corpus for each homogeneous subset of interest.
 
  What you need:
   - Speech recordings as wavefiles
