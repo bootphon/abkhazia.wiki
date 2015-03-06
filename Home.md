@@ -12,7 +12,7 @@ The abkhazia library also comes with a set of recipes for specific corpora, whic
 
 # Data preparation
  
-The first step is to format your corpus in a standardized way. Note that many corpora are constituted from many homogenous subparts, when this is the case, it is recommended to treat each homogeneous subset of interest as a separate corpus for standard ABX and kaldi analyses. For example in the [CSJ](http://www.ninjal.ac.jp/english/products/csj/) corpus, spontaneous presentations from academics (files whos names starts with an 'A'), spontaneous presentations from laymen ('S' files), readings ('R' files) and dialogs ('D' files) should be considered as separate corporas.
+The first step is to format your corpus in a standardized way.
 
  What you need:
   - Speech recordings as wavefiles
