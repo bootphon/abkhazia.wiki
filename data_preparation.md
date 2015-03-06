@@ -21,7 +21,7 @@ A folder called _wavs_ containing all the wavefiles of the corpus in a standard 
 
 ## II. List of utterances
 
-A text file called _segments_ containing the list of all utterances with the name of the associated wavefiles (just the filename, not the entire path) and if there is more than one utterance per file, the start and end of the utterance in that wavefile expressed in seconds (the designated segment of the audio file can include some silence before and after the utterance). 
+A text file called _segments.txt_ containing the list of all utterances with the name of the associated wavefiles (just the filename, not the entire path) and if there is more than one utterance per file, the start and end of the utterance in that wavefile expressed in seconds (the designated segment of the audio file can include some silence before and after the utterance). 
 
 The file should contain one entry per line in the following format:
 ```
@@ -44,7 +44,7 @@ sp109-sentence003 sp109-sentence003.wav
 
 # III. List of speakers
 
-A text file called _utt2spk_ containing the list of all utterances with a unique identifier for the associated speaker (the _speaker-id_ mentionned in the previous section). As said previously, **__all utterance-ids must be prefixed by the corresponding speaker-id__**. In addition, **__all speaker-ids must have the same length__**.  
+A text file called _utt2spk.txt_ containing the list of all utterances with a unique identifier for the associated speaker (the _speaker-id_ mentionned in the previous section). As said previously, **__all utterance-ids must be prefixed by the corresponding speaker-id__**. In addition, **__all speaker-ids must have the same length__**.  
 
 The file should contain one entry per line in the following format:
 ```
@@ -59,7 +59,7 @@ sp109-sentence003 sp109
 ```
 # IV. Transcription
 
-A text file called _text_, containing the transcription in word units for each utterance. Word units should correspond to elements in the phonetic dictionary (having a few out-of-vocabulary words is not a problem). The file should contain one entry per line in the following format:
+A text file called _text.txt_, containing the transcription in word units for each utterance. Word units should correspond to elements in the phonetic dictionary (having a few out-of-vocabulary words is not a problem). The file should contain one entry per line in the following format:
 ```
 <utterance-id> <word1> <word2> ... <wordn>
 ```
@@ -106,12 +106,12 @@ In this example _SIL_ could have been ommited since it would have been automatic
 
 Having variants of a given phone such as stress or tonal variants: an additional file is needed. By default kaldi allows parameter-tying between HMM states of all the contextual variants of a given phone when training triphone models. To allow parameter-tying between HMM states of other variants of a given phone such as tonal or stress variants you need two things:
   * First, all the variants must be listed as separate items in the _phones.txt_ file 
-  * Second, you must provide an _extra_questions.txt_ file containing one line for each group of phones with tonal or stress variants in the following format:
+  * Second, you must provide a _variants.txt_ file containing one line for each group of phones with tonal or stress variants in the following format:
 ```
 <phone_variant_1 phone_variant_2 ... phone_variant_n>
 ```
 
-Note that you can also use the extra_questions file to allow parameter-tying between states of some or all of the HMM models for silences and noises.
+Note that you can also use the _variants.txt_ file to allow parameter-tying between states of some or all of the HMM models for silences and noises.
 
 For example here is a _phones.txt_ containing 5 vowels, two of which have tonal variants: 
 ```
@@ -130,7 +130,7 @@ An associated _silences.txt_ defining a marker for speechless singing (SIL and S
 SING
 ```
 
-An the _extra_questions.txt_ grouping tonal variants and also allowing parameter sharing between the models for spoken noise and speechless singing:
+An the _variants.txt_ grouping tonal variants and also allowing parameter sharing between the models for spoken noise and speechless singing:
 ```
 a1 a2
 o1 o2 o3
