@@ -4,14 +4,14 @@ The first step in [[performing standard ABX and kaldi experiments|home]] is to f
 
 Note that many corpora do not form a homogeneous whole, but are constituted from several homogenous subparts. For example in the core subset of the [CSJ](http://www.ninjal.ac.jp/english/products/csj/) corpus, spontaneous presentations from academics (files whos names starts with an 'A'), spontaneous presentations from laymen ('S' files), readings ('R' files) and dialogs ('D' files) form homogeneous sub-corpora. If you expect the differences between the different subparts to have an impact on the results of standard ABX and kaldi analyses, you should generate a separate standardized corpus for each of them.
 
- What you need:
-  - Speech recordings as wavefiles
+To standardize a corpus you need to put the following in a single folder:
+  - A subfolder containing the speech recordings as wavefiles
   - A list of utterances with a description of their location in the wavefiles
   - A list containing the speaker associated to each utterance
   - A transcription of each utterance in word units  
   - A phone inventory mapped to IPA
-  - A phonetic dictionary using that inventory and comprising all word units used in the transcription
-  - (Optional) The previous files in the list are sufficient for training ASR models with kaldi, however for ABX experiments we also need time-alignments for each phone or each word. If they are not provided directly, a surrogate will be obtained through forced-alignment using the kaldi-trained ASR models
+  - A phonetic dictionary using that inventory
+  - (Optional) Time-alignments (The previous files in the list are sufficient for training ASR models with kaldi, however for ABX experiments we also need time-alignments for each phone or each word. If they are not provided directly, a surrogate will be obtained through forced-alignment using the kaldi-trained ASR models)
   - (Optional) A language model, either in OpenFST text or binary format or in ARPA-MIT N-gram format
   - (Optional) Syllabification of each utterance
 
