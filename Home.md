@@ -14,24 +14,24 @@ The abkhazia library also comes with a set of recipes for specific corpora, whic
  
 The first step is to format your corpus in a standardized way.
 
- What you need:
-  - Speech recordings as wavefiles
+ To standardize a corpus you need the following:
+  - A folder containing the speech recordings as wavefiles
   - A list of utterances with a description of their location in the wavefiles
   - A list containing the speaker associated to each utterance
   - A transcription of each utterance in word units  
   - A phone inventory mapped to IPA
-  - A phonetic dictionary using that inventory and comprising all word units used in the transcription
-  - (Optional) The previous files in the list are sufficient for training ASR models with kaldi, however for ABX experiments we also need time-alignments for each phone or each word. If they are not provided directly, a surrogate will be obtained through forced-alignment using the kaldi-trained ASR models
+  - A phonetic dictionary using that inventory
+  - (Optional) Time-alignments (The previous files in the list are sufficient for training ASR models with kaldi, however for ABX experiments we also need time-alignments for each phone or each word. If they are not provided directly, a surrogate will be obtained through forced-alignment using the kaldi-trained ASR models)
   - (Optional) A language model, either in OpenFST text or binary format or in ARPA-MIT N-gram format
   - (Optional) Syllabification of each utterance
 
 For each item in the list, we detail precisely what is required __**[[HERE|data_preparation]]**__. File formats are often, but not always, identical to kaldi standard file formats (see http://kaldi.sourceforge.net/data_prep.html)
 
-Standard recipes to create all of these files from the raw distribution of a corpus can be found in the _corpora_ folder. To execute a recipe, open a terminal go to the folder named after the desired corpus in the _corpora_ folder. Then go the _bin_ folder inside that folder and run the data_prep.py script with the path to the raw distribution of the corpus on your system as argument. To run the script you need to have a python distribution on your system possibly with some third-party libraries (the [Anaconda](https://store.continuum.io/cshop/anaconda/) distribution should contain everything needed to run the script out-of-the-box). The standardized version of the corpus will be created in the _data_ folder of the corpus-specific folder. 
+For many commonly used corpora, standard recipes to create all of the required items from the raw distribution can be found in the _corpora_ folder of the abkhazia repository. To execute a recipe, clone the abkhazia repository, open a terminal and go to the folder named after the desired corpus in the _corpora_ folder. Then go the _bin_ folder inside that folder and run the data_prep.py script with the path to the raw distribution of the corpus on your system as argument. To run the script you need to have a python distribution on your system possibly with some third-party libraries (the [Anaconda](https://store.continuum.io/cshop/anaconda/) distribution should contain everything needed to run the script out-of-the-box). The standardized version of the corpus will be created in the _data_ subfolder of the corpus-specific folder. 
 
 # Data validation and statistics
 
-Once your corpus is in standard format, you can use _bin/validate_corpus.py_ to check its consistency with abkhazia guidelines.
+Once your corpus is in standard format, you can use _bin/validate_corpus.py_ to check its consistency with abkhazia guidelines. You need to have all the items required (see previous section) in a single folder and you need to pass the path to that folder as an argument to _bin/validate_corpus.py_.
 
 You can use _corpus_stats.py_ to output some statistics about the corpus.
 
