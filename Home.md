@@ -14,8 +14,8 @@ The abkhazia library also comes with a set of recipes for specific corpora, whic
  
 The first step is to format your corpus in a standardized way.
 
- To standardize a corpus you need the following:
-  - A folder containing the speech recordings as wavefiles
+ To standardize a corpus you need to put the following in a single folder:
+  - A subfolder containing the speech recordings as wavefiles
   - A list of utterances with a description of their location in the wavefiles
   - A list containing the speaker associated to each utterance
   - A transcription of each utterance in word units  
