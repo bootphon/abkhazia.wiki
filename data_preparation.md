@@ -160,7 +160,20 @@ monitor m aa n ah t er
  
 # VII. Time-alignments (Optional)
 
-Not yet supported.
+A text file called _phone\_alignment.txt_, containing a beginning and end timestamp for each phone of each utterance in the corpus. The file should contain one entry per line in the following format:
+```
+<utterance-id> <phone_start> <phone_end> <phone_symbol>
+```
+The timestamps are in seconds and are given relative to the beginning each utterance. The phone symbols correspond to those used in the pronunciation dictionary, (not to the IPA transcriptions).
+
+Here is an example file with two utterances containing three and two phones respectively:
+```
+sp001-sentence001 1.211 1.256 a1
+sp001-sentence001 1.256 1.284 t
+sp001-sentence001 1.284 1.340 o3
+sp109-sentence003 0.331 0.371 u
+sp109-sentence003 0.371 0.917 sh
+```
 
 # VIII. Language model (Optional)
 
